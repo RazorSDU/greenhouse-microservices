@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Greenhouse.Shared/Greenhouse.Shared.csproj" />
+  <Project Path="Greenhouse.Sensor/Greenhouse.Sensor.csproj" />
+  <Project Path="Greenhouse.Ingestion/Greenhouse.Ingestion.csproj" />
+  <Project Path="Greenhouse.Consumer/Greenhouse.Consumer.csproj" />
+</Solution>
