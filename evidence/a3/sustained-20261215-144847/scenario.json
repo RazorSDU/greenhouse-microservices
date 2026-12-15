@@ -1,0 +1,11 @@
+﻿{
+    "scenario":  "sustained",
+    "queue":  "greenhouse.a3.sustained.20261215-144847",
+    "parameters":  {
+                       "DelayMs":  50,
+                       "IntervalMs":  25,
+                       "OutageMs":  0,
+                       "Capacity":  0,
+                       "Count":  600
+                   }
+}

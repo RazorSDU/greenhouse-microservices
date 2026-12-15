@@ -1,0 +1,6 @@
+scenario,run,messages,unique_ids,outage_s,capacity,arrival_rate_per_s,service_rate_per_s,depth_max,sensor_buffer_max,throttled_429,lag_mean_s,lag_p95_s,lag_max_s,age_mean_s,age_max_s,recovery_ref,recovery_s,total_run_s
+normal,normal-20261215-144744,60,60,0.0,0,9.4,9.4,1,1,0,0.07,0.11,0.21,0.12,0.28,end of generation,0.2,6.5
+burst,burst-20261215-144800,300,300,20.0,0,24.1,16.1,181,183,0,6.8,10.88,11.3,13.23,20.22,reconnect,18.9,38.8
+sustained,sustained-20261215-144847,600,600,0.0,0,32.3,16.1,301,4,0,9.46,17.82,18.76,9.51,18.83,end of generation,18.9,37.4
+backpressure,backpressure-20261215-144932,300,300,20.0,20,17.1,16.1,20,183,32,1.02,1.27,1.3,13.27,20.26,reconnect,18.9,38.8
+sustained-bp,sustained-bp-20261215-145116,600,600,0.0,20,16.5,16.1,20,289,65,1.02,1.27,1.3,9.52,18.81,end of generation,18.8,37.4

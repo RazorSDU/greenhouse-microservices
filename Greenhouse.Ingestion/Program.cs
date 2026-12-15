@@ -13,6 +13,7 @@ await using var channel = await connection.CreateChannelAsync(new CreateChannelO
 await Settings.DeclareQueueAsync(channel);
 using var publishGate = new SemaphoreSlim(1, 1);
 
+app.Logger.LogInformation("Queue capacity (0 = backpressure off): {Capacity}", Settings.QueueCapacity);
 app.MapGet("/health", () => channel.IsOpen ? Results.Ok("ready") : Results.StatusCode(503));
 app.MapPost("/readings", async (Reading reading, ILogger<Program> logger) =>
 {
@@ -23,9 +24,26 @@ app.MapPost("/readings", async (Reading reading, ILogger<Program> logger) =>
     {
         await publishGate.WaitAsync(deadline.Token);
         entered = true;
+        
+        // Backpressure (Assignment 3): afvis nyt arbejde, når køen er fuld.
+        if (Settings.QueueCapacity > 0)
+        {
+            var queueState = await channel.QueueDeclarePassiveAsync(Settings.Queue, deadline.Token);
+            if (queueState.MessageCount >= (uint)Settings.QueueCapacity)
+            {
+                logger.LogInformation(
+                    "THROTTLED {ReadingId}: queue depth {Depth} >= capacity {Capacity}",
+                    reading.ReadingId, queueState.MessageCount, Settings.QueueCapacity);
+                return Results.StatusCode(StatusCodes.Status429TooManyRequests);
+            }
+        }
+
+        
         var props = new BasicProperties
         {
-            Persistent = true, ContentType = "application/json", MessageId = reading.ReadingId.ToString()
+            Persistent = true, ContentType = "application/json", MessageId = reading.ReadingId.ToString(),
+            // T_published: bruges til at måle processing lag i consumeren.
+            Headers = new Dictionary<string, object?> { [Settings.PublishedAtHeader] = Settings.NowMs() }
         };
         await channel.BasicPublishAsync(exchange: "", routingKey: Settings.Queue,
             mandatory: true, basicProperties: props,

@@ -1,0 +1,11 @@
+﻿{
+    "scenario":  "normal",
+    "queue":  "greenhouse.a3.normal.20261215-144744",
+    "parameters":  {
+                       "DelayMs":  50,
+                       "IntervalMs":  100,
+                       "OutageMs":  0,
+                       "Capacity":  0,
+                       "Count":  60
+                   }
+}
