@@ -1,0 +1,11 @@
+﻿{
+    "scenario":  "burst",
+    "queue":  "greenhouse.a3.burst.20261215-144800",
+    "parameters":  {
+                       "DelayMs":  50,
+                       "IntervalMs":  100,
+                       "OutageMs":  20000,
+                       "Capacity":  0,
+                       "Count":  300
+                   }
+}

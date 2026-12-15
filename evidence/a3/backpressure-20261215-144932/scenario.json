@@ -1,0 +1,11 @@
+﻿{
+    "scenario":  "backpressure",
+    "queue":  "greenhouse.a3.backpressure.20261215-144932",
+    "parameters":  {
+                       "DelayMs":  50,
+                       "IntervalMs":  100,
+                       "OutageMs":  20000,
+                       "Capacity":  20,
+                       "Count":  300
+                   }
+}
