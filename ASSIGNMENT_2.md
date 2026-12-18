@@ -26,14 +26,6 @@ Each reading has a stable `ReadingId`. The consumer stores IDs it has handled in
 
 Message arrival order is not necessarily measurement order. A reading can be delayed or replayed after a newer reading. The consumer keeps a latest reading per sensor and compares parsed `RecordedAt` measurement timestamps. A unique reading older than or equal to the current latest is logged as late and acknowledged without replacing the latest value. A newer reading updates the latest value. The older reading remains a valid historical event; this small example does not persist a full history.
 
-### Eventual consistency and trade-offs
-
-During an outage, the sensor's local queue and the broker/consumer's view can differ. If connectivity returns and retries succeed, the queue drains and the consumer eventually receives the unique readings. This is eventual consistency under the assumptions of a temporary outage, running processes, available broker, and successful replay.
-
-Retries and buffering improve delivery reliability but add state, retry behavior, duplicate handling, and operational complexity. In-memory buffering and deduplication are simple for this experiment but are lost on process restart. Durable storage and durable idempotency records would be needed to cover those crashes. Timestamp-based latest-value updates protect the current value from late events, but do not impose global ordering or guarantee synchronized clocks across sensors.
-
-These concepts extend Assignment 1's asynchronous communication: the sensor publishes through HTTP to ingestion, ingestion publishes to RabbitMQ, and the consumer processes asynchronously. Each boundary has its own confirmation, so the system must account for delayed responses, retries, and duplicate delivery.
-
 ## Implementation summary
 
 - **Sensor:** generates readings independently from sending, stores pending readings in a `ConcurrentQueue<Reading>`, and retries the oldest pending reading with a two-second pause when HTTP does not return 202 or the request fails. It dequeues only after HTTP 202. The same reading object—and therefore its ID and original measurement timestamp—is used for retries.
